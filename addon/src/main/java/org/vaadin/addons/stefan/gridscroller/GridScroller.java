@@ -18,7 +18,8 @@ package org.vaadin.addons.stefan.gridscroller;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.page.PendingJavaScriptResult;
 import com.vaadin.flow.function.SerializableConsumer;
-import elemental.json.JsonArray;
+
+import tools.jackson.databind.node.ArrayNode;
 
 import java.util.Objects;
 
@@ -139,9 +140,9 @@ public class GridScroller {
         grid.getElement()
                 .executeJs("return [this.$.table.scrollLeft, this.$.table.scrollTop]")
                 .then(jsonValue -> {
-                    if (jsonValue instanceof JsonArray) {
-                        double left = ((JsonArray) jsonValue).getNumber(0);
-                        double top = ((JsonArray) jsonValue).getNumber(1);
+                    if (jsonValue instanceof ArrayNode array) {
+                        double left = array.get(0).asDouble();
+                        double top = array.get(1).asDouble();
                         leftTopConsumer.accept(new ScrollPosition(left, top));
                     } else {
                         throw new IllegalStateException("Could not read from client, result is not a json array, but " + jsonValue.asString());
