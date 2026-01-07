@@ -53,7 +53,7 @@ public abstract class AbstractViewTest extends ParallelTest {
             super.setup();
         } else {
             ChromeOptions options = new ChromeOptions();
-            options.setHeadless(true);
+             options.addArguments("--headless=new");
             setDriver(TestBench.createDriver(new ChromeDriver(options)));
         }
         getDriver().get(getURL(route));

@@ -26,3 +26,5 @@ webpack.generated.js
 /demo/types.d.ts
 /demo/vite.config.ts
 /demo/vite.generated.ts
+addon/frontend/generated/
+demo/src/main/frontend/generated/
